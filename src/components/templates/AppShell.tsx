@@ -428,6 +428,23 @@ export function AppShell({ children }: AppShellProps) {
             <h3>{t("shell.footer.supportTitle")}</h3>
             <p>{t("shell.footer.location")}</p>
             <p>{t("shell.footer.contact")}</p>
+            <h3>{t("shell.footer.socialTitle")}</h3>
+            <div className={styles.footerSocialLinks}>
+              <a
+                href="https://www.instagram.com/sueno_bacalar/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://www.facebook.com/suenobacalar/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Facebook
+              </a>
+            </div>
           </section>
         </div>
 

@@ -476,6 +476,16 @@
   }
 }
 
+.footerSocialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  a {
+    color: var(--text-muted);
+  }
+}
+
 .footerLegal {
   margin: 20px 0 0;
   padding-top: 16px;
