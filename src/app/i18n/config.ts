@@ -1495,7 +1495,7 @@ export const resources = {
 
 export type AppLanguage = keyof typeof resources
 
-export const defaultLanguage: AppLanguage = 'en'
+export const defaultLanguage: AppLanguage = 'es'
 
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
