@@ -1,3 +1,5 @@
+import { getTransformedImageUrl } from './imageTransform'
+
 type FeatureImage = {
   src: string
   alt: string
@@ -158,6 +160,10 @@ export function resolveFeatureImage({
 
     return {
       ...image,
+      src: getTransformedImageUrl(image.src, { width: 800, height: 600 }),
+      ...(getTransformedImageUrl(image.src) !== image.src
+        ? { srcSet: undefined, webpSrcSet: undefined, avifSrcSet: undefined }
+        : {}),
       width,
       height,
       aspectRatio: toAspectRatio(width, height),

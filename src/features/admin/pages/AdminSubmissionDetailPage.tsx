@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
+import { getTransformedImageUrl } from '../../shared/lib/imageTransform'
 import { Button } from '../../../components/atoms/Button'
 import { ContentPanel } from '../../../components/atoms/ContentPanel'
 import { PageIntro } from '../../../components/molecules/PageIntro'
@@ -268,7 +269,7 @@ export function AdminSubmissionDetailPage() {
                     <img
                       key={image.id}
                       className={styles.galleryImage}
-                      src={image.url}
+                      src={getTransformedImageUrl(image.url, { width: 800, height: 600 })}
                       alt={getSubmissionTitle(submission)}
                     />
                   ))}

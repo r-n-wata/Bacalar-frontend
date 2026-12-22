@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { getTransformedImageUrl } from '../../shared/lib/imageTransform'
 import { Button } from '../../../components/atoms/Button'
 import { ContentPanel } from '../../../components/atoms/ContentPanel'
 import { MetricBadge } from '../../../components/molecules/MetricBadge'
@@ -73,7 +74,7 @@ export function HomeSpotlight({
         {entry.image ? (
           <img
             className={styles.image}
-            src={entry.image.src}
+            src={getTransformedImageUrl(entry.image.src, { width: 1200, height: 900 })}
             alt={entry.image.alt}
           />
         ) : null}

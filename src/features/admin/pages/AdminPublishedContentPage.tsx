@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
+import { getTransformedImageUrl } from '../../shared/lib/imageTransform'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -214,7 +215,7 @@ export function AdminPublishedContentPage() {
                 <ContentPanel key={`${item.type}:${item.id}`} className={styles.card}>
                   {item.image ? (
                     <div className={styles.media}>
-                      <img src={item.image.src} alt={item.image.alt} />
+                      <img src={getTransformedImageUrl(item.image.src, { width: 800, height: 600 })} alt={item.image.alt} />
                     </div>
                   ) : (
                     <div className={styles.mediaFallback} aria-hidden="true">

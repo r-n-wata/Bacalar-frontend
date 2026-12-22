@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type TouchEvent,
 } from 'react'
+import { getTransformedImageUrl } from '../../features/shared/lib/imageTransform'
 import { SectionEyebrow } from '../atoms/SectionEyebrow'
 import styles from '../../styles/FeatureDetailPage.module.scss'
 
@@ -244,7 +245,11 @@ export function DetailHero({
                 }
               >
                 <img
-                  src={image.src}
+                  src={getTransformedImageUrl(image.src, {
+                    width: 1400,
+                    height: 1000,
+                    quality: 82,
+                  })}
                   alt={image.alt}
                   className={styles.heroImage}
                   loading={index === 0 ? 'eager' : 'lazy'}
@@ -281,7 +286,11 @@ export function DetailHero({
                 }
               >
                 <img
-                  src={image.src}
+                  src={getTransformedImageUrl(image.src, {
+                    width: 1400,
+                    height: 1000,
+                    quality: 82,
+                  })}
                   alt={image.alt}
                   className={styles.heroImage}
                   loading={index === 0 ? 'eager' : 'lazy'}
@@ -327,7 +336,11 @@ export function DetailHero({
 
             <div className={styles.lightboxBody}>
               <img
-                src={images[lightboxIndex].src}
+                src={getTransformedImageUrl(images[lightboxIndex].src, {
+                  width: 1800,
+                  height: 1400,
+                  quality: 86,
+                })}
                 alt={images[lightboxIndex].alt}
                 className={styles.lightboxImage}
               />

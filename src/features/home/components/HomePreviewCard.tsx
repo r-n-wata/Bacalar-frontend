@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { getTransformedImageUrl } from '../../shared/lib/imageTransform'
 import { resolveFeatureImage } from '../../shared/lib/featureImage'
 import type { HomeSuggestionCard } from '../types/home-content'
 import styles from './HomePreviewCard.module.scss'
@@ -30,7 +31,7 @@ export function HomePreviewCard({ item }: HomePreviewCardProps) {
   return (
     <Link className={styles.card} to={item.route}>
       <div className={styles.media}>
-        <img src={image.src} alt={image.alt} />
+        <img src={getTransformedImageUrl(image.src, { width: 800, height: 600 })} alt={image.alt} />
         <div className={styles.overlay} />
         <div className={styles.mediaRow}>
           {item.label ? <span className={styles.label}>{item.label}</span> : <span />}

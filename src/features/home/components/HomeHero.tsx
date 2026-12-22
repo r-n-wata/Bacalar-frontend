@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { getTransformedImageUrl } from '../../shared/lib/imageTransform'
 import { SectionEyebrow } from '../../../components/atoms/SectionEyebrow'
 import type { HomeImage } from '../types/home-content'
 import styles from './HomeHero.module.scss'
@@ -26,6 +27,11 @@ export function HomeHero({
   image,
   ctaLabel,
 }: HomeHeroProps) {
+  const transformedImage = image
+    ? getTransformedImageUrl(image.src, { width: 1600, height: 1000, quality: 82 })
+    : undefined
+  const isTransformed = Boolean(image && transformedImage !== image.src)
+
   return (
     <section className={styles.hero}>
       <div className={styles.copyColumn}>
@@ -40,14 +46,14 @@ export function HomeHero({
       <div className={styles.visualColumn}>
         {image ? (
           <picture className={styles.picture}>
-            {image.avifSrcSet ? (
+            {!isTransformed && image.avifSrcSet ? (
               <source
                 type="image/avif"
                 srcSet={image.avifSrcSet}
                 sizes={image.sizes}
               />
             ) : null}
-            {image.webpSrcSet ? (
+            {!isTransformed && image.webpSrcSet ? (
               <source
                 type="image/webp"
                 srcSet={image.webpSrcSet}
@@ -56,9 +62,9 @@ export function HomeHero({
             ) : null}
             <img
               className={styles.image}
-              src={image.src}
-              srcSet={image.srcSet}
-              sizes={image.sizes}
+              src={transformedImage}
+              srcSet={isTransformed ? undefined : image.srcSet}
+              sizes={isTransformed ? undefined : image.sizes}
               alt={image.alt}
               width={image.width}
               height={image.height}
