@@ -12,7 +12,9 @@ import {
   EventDetailPage,
   EventsPage,
   EventSubmissionPage,
+  FeedbackPage,
   HomePage,
+  PrivacyNoticePage,
   RestaurantDetailPage,
   RestaurantsPage,
   RestaurantSubmissionPage,
@@ -46,6 +48,14 @@ export const appRoutes = [
       {
         index: true,
         element: withoutSuspense(<HomePage />),
+      },
+      {
+        path: 'privacy',
+        element: withoutSuspense(<PrivacyNoticePage />),
+      },
+      {
+        path: 'feedback',
+        element: withoutSuspense(<FeedbackPage />),
       },
       {
         path: 'events',

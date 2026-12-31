@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 920px);
+  margin: 0 auto;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-strong);
+  font-weight: 650;
+
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    color: var(--text-strong);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 160px;
+  }
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.privacyLink,
+.success p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.success {
+  display: grid;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    color: var(--text-strong);
+  }
+}
+
+.error {
+  margin: 0;
+  color: #a12626;
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
