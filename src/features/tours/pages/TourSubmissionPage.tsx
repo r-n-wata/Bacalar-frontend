@@ -724,6 +724,10 @@ export function TourSubmissionPage() {
 
           {requestError ? <p className={styles.error}>{requestError}</p> : null}
 
+          <p className={styles.sectionDescription}>
+            {t('common.privacySubmissionNotice')} <Link className={styles.privacySubmissionLink} to="/privacy">{t('shell.footer.privacy')}</Link>
+          </p>
+
           <div className={styles.actions}>
             <Button type="submit" variant="accent" disabled={isSubmitting}>
               {isSubmitting ? t('tours.submit.submitting') : t('tours.submit.action')}

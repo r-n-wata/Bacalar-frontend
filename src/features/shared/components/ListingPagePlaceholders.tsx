@@ -16,7 +16,7 @@ export function PageIntroPlaceholder({ testId }: { testId?: string }) {
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
-        minBlockSize: '188px',
+        minBlockSize: 'clamp(116px, 6.5vw, 132px)',
       }}
     >
       <div

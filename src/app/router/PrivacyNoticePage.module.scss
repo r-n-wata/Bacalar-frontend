@@ -1,0 +1,31 @@
+.page {
+  width: min(100% - 32px, 920px);
+  margin: 0 auto;
+  padding: 42px 0 72px;
+}
+
+.draftNotice {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--accent, #b7844f);
+  background: var(--surface-muted, #f5f1eb);
+  color: var(--text-strong);
+  line-height: 1.6;
+}
+
+.sections {
+  display: grid;
+  gap: 24px;
+
+  h2 {
+    margin: 0 0 8px;
+    color: var(--text-strong);
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+}

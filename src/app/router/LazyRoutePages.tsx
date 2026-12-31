@@ -11,6 +11,8 @@ export { AdminDashboardPage } from '../../features/admin/pages/AdminDashboardPag
 export { AdminPublishedContentPage } from '../../features/admin/pages/AdminPublishedContentPage'
 export { AdminPublishedContentEditPage } from '../../features/admin/pages/AdminPublishedContentEditPage'
 export { AdminSubmissionDetailPage } from '../../features/admin/pages/AdminSubmissionDetailPage'
+export { PrivacyNoticePage } from './PrivacyNoticePage'
+export { FeedbackPage } from './FeedbackPage'
 
 export const EventSubmissionPage = lazy(async () => ({
   default: (await import('../../features/events/pages/EventSubmissionPage'))

@@ -473,17 +473,84 @@
 
   a {
     color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 }
 
 .footerSocialLinks {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
+}
+
+.footerSocialIcon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: currentColor;
+
+}
+
+.footerInstagramIcon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  circle:not(.footerSocialIconDot) {
+    fill: none;
+  }
+
+  .footerSocialIconDot {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.footerEmailIcon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footerSocialImage {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
 }
 
 .footerLegal {
@@ -492,4 +559,22 @@
   border-top: 1px solid var(--border);
   color: var(--text-soft);
   font-size: 0.92rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+
+  a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
 }
